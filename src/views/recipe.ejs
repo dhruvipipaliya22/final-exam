@@ -1,0 +1,9 @@
+<%- include("./navbar") %>
+
+<h1>All Recipes</h1>
+
+<ul>
+  <% recipes.forEach(recipe => { %>
+    <%- include("recipeItem", { recipe: recipe }) %>
+  <% }) %>
+</ul>

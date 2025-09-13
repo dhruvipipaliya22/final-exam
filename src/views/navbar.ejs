@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header style="background-color:#fff8f0; border-bottom:2px solid #e07a5f; padding:10px 20px; font-family: 'Trebuchet MS', sans-serif;">
+  <nav style="display:flex; justify-content:space-between; align-items:center;">
+    
+    <div>
+      <a href="/" style="text-decoration:none; color:#e07a5f; font-size:24px; font-weight:bold;">
+        MyRecipeBook
+      </a>
+    </div>
+
+    <ul style="list-style:none; display:flex; gap:20px; margin:0; padding:0;">
+      <li><a href="/recipes" style="text-decoration:none; color:#3d405b;">All Recipes</a></li>
+
+      <% if (user) { %>
+        <li><a href="/recipes/my" style="text-decoration:none; color:#3d405b;">My Recipes</a></li>
+        <li><a href="/recipes/new" style="text-decoration:none; color:#3d405b;">Add Recipe</a></li>
+        <li>
+          <a href="/logout" style="text-decoration:none; color:#e07a5f; font-weight:bold;">
+            Logout (<%= user.username %>)
+          </a>
+        </li>
+      <% } else { %>
+        <li><a href="/login" style="text-decoration:none; color:#3d405b;">Login</a></li>
+        <li><a href="/register" style="text-decoration:none; color:#3d405b;">Register</a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>
+</body>
+</html>

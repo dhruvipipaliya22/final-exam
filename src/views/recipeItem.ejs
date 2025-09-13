@@ -1,0 +1,13 @@
+<li>
+  <h3><%= recipe.title %></h3>
+  <p><strong>Ingredients:</strong> <%= recipe.ingredients.join(", ") %></p>
+  <p><strong>Instructions:</strong> <%= recipe.instructions %></p>
+  <p><em>By <%= recipe.author.username %></em></p>
+
+  <% if (user && user._id.toString() === recipe.author._id.toString()) { %>
+    <a href="/recipes/<%= recipe._id %>/edit">Edit</a> |
+    <form action="/recipes/<%= recipe._id %>?_method=DELETE" method="POST" style="display:inline;">
+      <button type="submit">Delete</button>
+    </form>
+  <% } %>
+</li>

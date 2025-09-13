@@ -1,0 +1,13 @@
+<%- include("./navbar") %>
+
+<h1>My Recipes</h1>
+
+<% if (recipes.length === 0) { %>
+  <p>You haven't added any recipes yet.</p>
+<% } else { %>
+  <ul>
+    <% recipes.forEach(recipe => { %>
+      <%- include("recipeItem", { recipe: recipe }) %>
+    <% }) %>
+  </ul>
+<% } %>

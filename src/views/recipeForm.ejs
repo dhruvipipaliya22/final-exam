@@ -1,0 +1,16 @@
+<%- include("./navbar") %>
+
+<h1><%= recipe ? "Edit Recipe" : "Add New Recipe" %></h1>
+
+<form action="<%= recipe ? '/recipes/' + recipe._id + '?_method=PUT' : '/recipes' %>" method="POST">
+  <label>Title:</label>
+  <input type="text" name="title" value="<%= recipe ? recipe.title : '' %>" required />
+
+  <label>Ingredients (comma separated):</label>
+  <input type="text" name="ingredients" value="<%= recipe ? recipe.ingredients.join(', ') : '' %>" required />
+
+  <label>Instructions:</label>
+  <textarea name="instructions" required><%= recipe ? recipe.instructions : '' %></textarea>
+
+  <button type="submit"><%= recipe ? "Update" : "Create" %></button>
+</form>
